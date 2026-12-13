@@ -1,0 +1,141 @@
+[
+  {
+    "id": "restore",
+    "command": "git restore",
+    "title": "Discard changes in a file",
+    "category": "undo",
+    "syntax": "git restore <file>",
+    "description": "Throws away your uncommitted edits to a file and brings back the last committed version. The discarded edits cannot be recovered.",
+    "danger": "destructive",
+    "tags": ["discard changes", "undo edit", "revert file", "throw away changes", "reset file"],
+    "flags": [
+      { "flag": "--staged", "meaning": "Unstage instead (keeps your edits)" },
+      { "flag": "--source <commit>", "meaning": "Restore the file from a specific commit" }
+    ],
+    "examples": [
+      { "code": "git restore index.html", "explain": "Discard edits to index.html" },
+      { "code": "git restore --source HEAD~2 app.js", "explain": "Get app.js as it was two commits ago" }
+    ],
+    "related": ["restore-staged", "stash", "reset-hard"]
+  },
+  {
+    "id": "restore-staged",
+    "command": "git restore --staged",
+    "title": "Unstage a file",
+    "category": "undo",
+    "syntax": "git restore --staged <file>",
+    "description": "Removes a file from the staging area but keeps your edits in the working folder. Use it when you added a file by mistake.",
+    "danger": "safe",
+    "tags": ["unstage", "undo add", "remove from staging", "added by mistake"],
+    "flags": [],
+    "examples": [
+      { "code": "git restore --staged secrets.txt", "explain": "Unstage a file you did not mean to add" }
+    ],
+    "related": ["add", "restore", "status"]
+  },
+  {
+    "id": "commit-amend",
+    "command": "git commit --amend",
+    "title": "Fix the last commit",
+    "category": "undo",
+    "syntax": "git commit --amend [-m \"new message\"]",
+    "description": "Replaces the most recent commit with a new one — to change its message or add a forgotten file. Only do this before pushing, because it rewrites history.",
+    "danger": "careful",
+    "tags": ["wrong commit message", "edit message", "forgot file", "change last commit", "fix commit"],
+    "flags": [
+      { "flag": "-m \"msg\"", "meaning": "New message" },
+      { "flag": "--no-edit", "meaning": "Keep the same message" }
+    ],
+    "examples": [
+      { "code": "git commit --amend -m \"fix: correct search ranking\"", "explain": "Change the last commit message" },
+      { "code": "git add forgotten.js\ngit commit --amend --no-edit", "explain": "Add a forgotten file to the last commit" }
+    ],
+    "related": ["commit", "reset-soft", "revert"]
+  },
+  {
+    "id": "reset-soft",
+    "command": "git reset --soft",
+    "title": "Undo commits, keep changes staged",
+    "category": "undo",
+    "syntax": "git reset --soft <commit>",
+    "description": "Moves the branch back to an earlier commit. The changes from the removed commits stay staged, ready to be committed again. Use only on commits you have not pushed.",
+    "danger": "careful",
+    "tags": ["undo commit", "uncommit", "undo last commit not pushed", "keep changes", "redo commit"],
+    "flags": [],
+    "examples": [
+      { "code": "git reset --soft HEAD~1", "explain": "Undo the last commit, keep its changes staged" }
+    ],
+    "related": ["reset-mixed", "reset-hard", "commit-amend"]
+  },
+  {
+    "id": "reset-mixed",
+    "command": "git reset",
+    "title": "Undo commits, keep changes unstaged",
+    "category": "undo",
+    "syntax": "git reset [--mixed] <commit>",
+    "description": "The default reset. Moves the branch back and keeps the changes in your files, but unstaged. Use only on commits you have not pushed.",
+    "danger": "careful",
+    "tags": ["undo commit", "uncommit", "unstage all", "move commits to another branch"],
+    "flags": [],
+    "examples": [
+      { "code": "git reset HEAD~1", "explain": "Undo the last commit, keep edits as unstaged changes" },
+      { "code": "git reset", "explain": "Unstage everything (no commits removed)" }
+    ],
+    "related": ["reset-soft", "reset-hard", "restore-staged"]
+  },
+  {
+    "id": "reset-hard",
+    "command": "git reset --hard",
+    "title": "Throw away commits and changes",
+    "category": "undo",
+    "syntax": "git reset --hard <commit>",
+    "description": "Moves the branch back AND deletes all uncommitted changes in your files. Very easy to lose work. Commits can sometimes be recovered with git reflog; uncommitted edits cannot.",
+    "danger": "destructive",
+    "tags": ["delete commits", "start over", "match remote", "discard everything", "reset to origin"],
+    "flags": [],
+    "examples": [
+      { "code": "git reset --hard HEAD~1", "explain": "Delete the last commit and its changes" },
+      { "code": "git fetch\ngit reset --hard origin/main", "explain": "Make local main exactly match GitHub" }
+    ],
+    "related": ["reflog", "reset-soft", "stash"]
+  },
+  {
+    "id": "revert",
+    "command": "git revert",
+    "title": "Undo a commit safely",
+    "category": "undo",
+    "syntax": "git revert <commit>",
+    "description": "Creates a new commit that reverses the changes of an earlier commit. History is not rewritten, so it is the safe way to undo commits that are already pushed or shared.",
+    "danger": "safe",
+    "tags": ["undo pushed commit", "reverse commit", "undo shared commit", "undo commit safely"],
+    "flags": [
+      { "flag": "--no-edit", "meaning": "Use the default message" },
+      { "flag": "-m 1", "meaning": "Revert a merge commit (keep the first parent)" }
+    ],
+    "examples": [
+      { "code": "git revert HEAD", "explain": "Reverse the latest commit" },
+      { "code": "git revert a1b2c3d", "explain": "Reverse a specific older commit" }
+    ],
+    "related": ["reset-soft", "log", "push"]
+  },
+  {
+    "id": "clean",
+    "command": "git clean",
+    "title": "Delete untracked files",
+    "category": "undo",
+    "syntax": "git clean -n | -f [-d]",
+    "description": "Permanently deletes files Git is not tracking (for example build output). Always run with -n first to preview.",
+    "danger": "destructive",
+    "tags": ["remove untracked", "delete new files", "clean folder"],
+    "flags": [
+      { "flag": "-n", "meaning": "Dry run — show what would be deleted" },
+      { "flag": "-f", "meaning": "Actually delete" },
+      { "flag": "-d", "meaning": "Include untracked folders" }
+    ],
+    "examples": [
+      { "code": "git clean -n", "explain": "Preview" },
+      { "code": "git clean -fd", "explain": "Delete untracked files and folders" }
+    ],
+    "related": ["restore", "status"]
+  }
+]

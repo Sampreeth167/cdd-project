@@ -1,0 +1,13 @@
+# Reviewers are requested automatically for changes in these paths.
+# Replace the usernames with your team's GitHub usernames.
+*                       @member1-lead
+/.github/               @member5-devops
+/Dockerfile             @member5-devops
+/docker-compose.yml     @member5-devops
+/nginx.conf             @member5-devops
+/tests/                 @member5-devops
+/src/css/               @member2-designer
+/design/                @member2-designer
+/src/js/search.js       @member3-frontend
+/src/js/helper.js       @member4-frontend
+/src/data/              @member3-frontend @member4-frontend

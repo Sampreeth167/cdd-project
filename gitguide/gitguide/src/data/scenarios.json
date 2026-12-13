@@ -1,0 +1,137 @@
+[
+  {
+    "id": "wrong-branch",
+    "title": "I committed to the wrong branch",
+    "symptom": "You made a commit on main but it should have been on a feature branch.",
+    "cause": "You forgot to switch branches before committing.",
+    "level": "careful",
+    "steps": [
+      { "text": "Create the correct branch at your current commit (it now contains the commit).", "code": "git branch feature/my-work" },
+      { "text": "Move main back by one commit (the commit is safe on the new branch). Only do this if main was not pushed, and stash any uncommitted edits first — --hard discards them.", "code": "git reset --hard HEAD~1" },
+      { "text": "Switch to the new branch and continue working.", "code": "git switch feature/my-work" }
+    ],
+    "prevent": "Run git status before committing — it shows the current branch on the first line.",
+    "commands": ["branch", "reset-hard", "switch", "cherry-pick"]
+  },
+  {
+    "id": "undo-pushed",
+    "title": "I need to undo a commit I already pushed",
+    "symptom": "A bad commit is on GitHub and teammates may have pulled it.",
+    "cause": "Shared history must not be rewritten, so reset + force-push would break your teammates' repos.",
+    "level": "safe",
+    "steps": [
+      { "text": "Find the commit hash.", "code": "git log --oneline" },
+      { "text": "Create a new commit that reverses it.", "code": "git revert <commit-hash>" },
+      { "text": "Push the revert.", "code": "git push" }
+    ],
+    "prevent": "Use pull requests and CI checks so bad commits are caught before reaching main.",
+    "commands": ["revert", "log", "push"]
+  },
+  {
+    "id": "merge-conflict",
+    "title": "Git says there is a merge conflict",
+    "symptom": "CONFLICT (content): Merge conflict in <file>. Automatic merge failed.",
+    "cause": "Both branches changed the same lines, so Git cannot decide which version to keep.",
+    "level": "safe",
+    "steps": [
+      { "text": "See which files are in conflict.", "code": "git status" },
+      { "text": "Open each file and look for the markers. Keep the correct content and delete the markers.", "code": "<<<<<<< HEAD\nyour version\n=======\ntheir version\n>>>>>>> feature/login" },
+      { "text": "Stage the fixed files and finish the merge.", "code": "git add <file>\ngit commit" },
+      { "text": "Or, to give up and go back to before the merge:", "code": "git merge --abort" }
+    ],
+    "prevent": "Pull from main often and keep branches small and short-lived.",
+    "commands": ["merge", "merge-abort", "status", "add"]
+  },
+  {
+    "id": "push-rejected",
+    "title": "My push was rejected",
+    "symptom": "! [rejected] main -> main (fetch first) — Updates were rejected because the remote contains work that you do not have locally.",
+    "cause": "Someone pushed new commits to the same branch after your last pull.",
+    "level": "safe",
+    "steps": [
+      { "text": "Bring in the remote commits and put yours on top.", "code": "git pull --rebase origin main" },
+      { "text": "If there are conflicts, fix them, then continue.", "code": "git add <file>\ngit rebase --continue" },
+      { "text": "Push again.", "code": "git push" }
+    ],
+    "prevent": "Pull before you start work and before you push. Never use --force on a shared branch.",
+    "commands": ["pull-rebase", "push", "rebase"]
+  },
+  {
+    "id": "detached-head",
+    "title": "I'm in 'detached HEAD' state",
+    "symptom": "git status says: HEAD detached at a1b2c3d",
+    "cause": "You checked out a commit or tag instead of a branch.",
+    "level": "safe",
+    "steps": [
+      { "text": "If you made commits here and want to keep them, create a branch now.", "code": "git switch -c keep-my-work" },
+      { "text": "If you were only looking around, go back to your branch.", "code": "git switch main" }
+    ],
+    "prevent": "Use git switch for branches; it won't detach HEAD unless you ask with --detach.",
+    "commands": ["switch", "checkout", "reflog"]
+  },
+  {
+    "id": "deleted-branch",
+    "title": "I deleted a branch by mistake",
+    "symptom": "You ran git branch -D and now the work is gone.",
+    "cause": "The branch label was removed, but the commits still exist for a while.",
+    "level": "safe",
+    "steps": [
+      { "text": "Find the last commit of the deleted branch.", "code": "git reflog" },
+      { "text": "Recreate the branch at that commit.", "code": "git branch feature/restored <commit-hash>" }
+    ],
+    "prevent": "Use git branch -d (lowercase): it refuses to delete unmerged work.",
+    "commands": ["reflog", "branch", "branch-delete"]
+  },
+  {
+    "id": "wrong-message",
+    "title": "My last commit message is wrong",
+    "symptom": "Typo or unclear text in the latest commit message.",
+    "cause": "—",
+    "level": "careful",
+    "steps": [
+      { "text": "If not pushed yet, amend it.", "code": "git commit --amend -m \"correct message\"" },
+      { "text": "If already pushed to a shared branch, leave it — rewriting would require a force-push.", "code": "" }
+    ],
+    "prevent": "Use git commit without -m for longer messages so you can review them in the editor.",
+    "commands": ["commit-amend", "rebase-interactive"]
+  },
+  {
+    "id": "committed-secret",
+    "title": "I committed a secret file (.env, password)",
+    "symptom": "A file with keys or passwords is in your commit history.",
+    "cause": "The file was not listed in .gitignore before git add .",
+    "level": "destructive",
+    "steps": [
+      { "text": "First, revoke or change the leaked key/password immediately. Assume it is compromised if it was pushed.", "code": "" },
+      { "text": "Stop tracking the file and ignore it in future.", "code": "git rm --cached .env\necho \".env\" >> .gitignore\ngit add .gitignore\ngit commit -m \"chore: stop tracking .env\"" },
+      { "text": "If it was NOT pushed yet, you can remove it from the last commit instead.", "code": "git rm --cached .env\ngit commit --amend --no-edit" }
+    ],
+    "prevent": "Create .gitignore at the start of every project and check git status before committing.",
+    "commands": ["rm", "commit-amend", "status"]
+  },
+  {
+    "id": "update-feature",
+    "title": "My feature branch is behind main",
+    "symptom": "Your pull request shows conflicts or 'This branch is out-of-date with the base branch'.",
+    "cause": "Other pull requests were merged into main after you created your branch.",
+    "level": "safe",
+    "steps": [
+      { "text": "Switch to your branch and merge the latest main into it.", "code": "git switch feature/my-work\ngit pull origin main" },
+      { "text": "Resolve conflicts if any, then commit and push. The pull request updates automatically.", "code": "git add .\ngit commit\ngit push" }
+    ],
+    "prevent": "Update your branch from main every day while it is open.",
+    "commands": ["pull", "merge", "push"]
+  },
+  {
+    "id": "staged-by-mistake",
+    "title": "I staged a file by mistake",
+    "symptom": "git status shows a file under 'Changes to be committed' that should not be there.",
+    "cause": "git add . picked up more than you intended.",
+    "level": "safe",
+    "steps": [
+      { "text": "Unstage it — your edits are kept.", "code": "git restore --staged <file>" }
+    ],
+    "prevent": "Use git add -p or add specific files instead of git add . when unsure.",
+    "commands": ["restore-staged", "add"]
+  }
+]

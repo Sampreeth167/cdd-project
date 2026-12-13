@@ -1,0 +1,90 @@
+[
+  {
+    "id": "log",
+    "command": "git log",
+    "title": "View commit history",
+    "category": "inspect",
+    "syntax": "git log [options]",
+    "description": "Lists commits from newest to oldest with author, date and message. Press q to exit.",
+    "danger": "safe",
+    "tags": ["history", "commits", "who committed", "see commits"],
+    "flags": [
+      { "flag": "--oneline", "meaning": "One short line per commit" },
+      { "flag": "-n 5", "meaning": "Only the last 5 commits" },
+      { "flag": "--author=<name>", "meaning": "Filter by author" },
+      { "flag": "-p <file>", "meaning": "Show changes to one file over time" }
+    ],
+    "examples": [
+      { "code": "git log --oneline", "explain": "Compact history" },
+      { "code": "git log --author=\"Rahul\" --since=\"1 week ago\"", "explain": "Rahul's commits this week" }
+    ],
+    "related": ["log-graph", "show", "reflog"]
+  },
+  {
+    "id": "log-graph",
+    "command": "git log --graph",
+    "title": "See branches as a graph",
+    "category": "inspect",
+    "syntax": "git log --oneline --graph --all",
+    "description": "Draws the commit history as a text graph so you can see where branches split and merged.",
+    "danger": "safe",
+    "tags": ["branch graph", "visualise history", "visualize", "tree"],
+    "flags": [],
+    "examples": [
+      { "code": "git log --oneline --graph --all", "explain": "Graph of every branch" }
+    ],
+    "related": ["log", "branch"]
+  },
+  {
+    "id": "show",
+    "command": "git show",
+    "title": "Show one commit in detail",
+    "category": "inspect",
+    "syntax": "git show [<commit>]",
+    "description": "Displays the message and full changes of a commit (default: the latest).",
+    "danger": "safe",
+    "tags": ["commit details", "what changed in commit", "inspect commit"],
+    "flags": [
+      { "flag": "--stat", "meaning": "Only list changed files" }
+    ],
+    "examples": [
+      { "code": "git show", "explain": "Latest commit" },
+      { "code": "git show a1b2c3d --stat", "explain": "Files changed in a specific commit" }
+    ],
+    "related": ["log", "diff"]
+  },
+  {
+    "id": "blame",
+    "command": "git blame",
+    "title": "Find who changed each line",
+    "category": "inspect",
+    "syntax": "git blame <file>",
+    "description": "Shows, for every line of a file, the last commit and author that changed it.",
+    "danger": "safe",
+    "tags": ["who changed", "who wrote", "line history", "author of line"],
+    "flags": [
+      { "flag": "-L 10,20", "meaning": "Only lines 10 to 20" }
+    ],
+    "examples": [
+      { "code": "git blame src/js/search.js", "explain": "Author of each line" },
+      { "code": "git blame -L 10,20 README.md", "explain": "Limit to some lines" }
+    ],
+    "related": ["log", "show"]
+  },
+  {
+    "id": "reflog",
+    "command": "git reflog",
+    "title": "Find lost commits",
+    "category": "inspect",
+    "syntax": "git reflog",
+    "description": "Lists every position HEAD has been at recently — including commits after a reset or a deleted branch. Your safety net for recovering 'lost' work.",
+    "danger": "safe",
+    "tags": ["recover", "lost commit", "deleted branch", "undo reset", "find old commit", "rescue"],
+    "flags": [],
+    "examples": [
+      { "code": "git reflog", "explain": "See recent HEAD positions" },
+      { "code": "git switch -c rescue HEAD@{2}", "explain": "Bring back a lost state as a new branch" }
+    ],
+    "related": ["reset-hard", "branch-delete", "log"]
+  }
+]

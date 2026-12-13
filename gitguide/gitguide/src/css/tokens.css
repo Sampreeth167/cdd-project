@@ -1,0 +1,76 @@
+/* Design tokens — mirror the colour, type and spacing styles in the Figma file
+   (page "02 Design System"). Change them there first, then here. */
+:root {
+  /* brand */
+  --color-primary: #4F46E5;
+  --color-primary-hover: #4338CA;
+  --color-primary-soft: #EEF0FF;
+  --color-on-primary: #FFFFFF;
+
+  /* danger levels */
+  --color-safe: #15803D;
+  --color-safe-soft: #E7F6EC;
+  --color-careful: #B45309;
+  --color-careful-soft: #FEF3E2;
+  --color-destructive: #B91C1C;
+  --color-destructive-soft: #FDECEC;
+
+  /* neutrals (light) */
+  --color-bg: #F6F7FB;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1F3F9;
+  --color-border: #E2E5EE;
+  --color-text: #111827;
+  --color-text-muted: #5B6478;
+  --color-code-bg: #0F172A;
+  --color-code-text: #E2E8F0;
+
+  /* type */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 40px;
+
+  /* spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* shape + depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(17 24 39 / 0.06);
+  --shadow-md: 0 6px 20px rgb(17 24 39 / 0.08);
+}
+
+[data-theme="dark"] {
+  --color-primary: #818CF8;
+  --color-primary-hover: #A5B4FC;
+  --color-primary-soft: #23264A;
+  --color-on-primary: #0B0D1A;
+  --color-safe: #4ADE80;
+  --color-safe-soft: #12301F;
+  --color-careful: #FBBF24;
+  --color-careful-soft: #3A2C0E;
+  --color-destructive: #F87171;
+  --color-destructive-soft: #3C1618;
+  --color-bg: #0B0D1A;
+  --color-surface: #141729;
+  --color-surface-2: #1C2038;
+  --color-border: #2A2F4A;
+  --color-text: #E8EAF3;
+  --color-text-muted: #9AA2BC;
+  --color-code-bg: #070912;
+  --shadow-sm: none;
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.35);
+}

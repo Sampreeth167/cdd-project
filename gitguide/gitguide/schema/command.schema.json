@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GitGuide command list",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "command", "title", "category", "syntax", "description", "danger", "tags", "flags", "examples", "related"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "command": { "type": "string", "pattern": "^git " },
+      "title": { "type": "string", "minLength": 3, "maxLength": 60 },
+      "category": { "type": "string" },
+      "syntax": { "type": "string", "minLength": 3 },
+      "description": { "type": "string", "minLength": 20 },
+      "danger": { "enum": ["safe", "careful", "destructive"] },
+      "tags": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+      "flags": {
+        "type": "array",
+        "items": { "type": "object", "required": ["flag", "meaning"], "additionalProperties": false,
+          "properties": { "flag": { "type": "string" }, "meaning": { "type": "string" } } }
+      },
+      "examples": {
+        "type": "array", "minItems": 1,
+        "items": { "type": "object", "required": ["code", "explain"], "additionalProperties": false,
+          "properties": { "code": { "type": "string", "minLength": 3 }, "explain": { "type": "string", "minLength": 3 } } }
+      },
+      "related": { "type": "array", "items": { "type": "string" } }
+    }
+  }
+}

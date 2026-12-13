@@ -1,0 +1,9 @@
+[
+  { "id": "setup", "name": "Setup", "icon": "⚙", "description": "Install, configure and start repositories", "file": "commands/setup.json" },
+  { "id": "basics", "name": "Basics", "icon": "✎", "description": "Everyday snapshot workflow: stage, commit, compare", "file": "commands/basics.json" },
+  { "id": "branching", "name": "Branching", "icon": "⑂", "description": "Create, switch, merge and rebase branches", "file": "commands/branching.json" },
+  { "id": "remote", "name": "Remote", "icon": "☁", "description": "Work with GitHub: push, pull, fetch", "file": "commands/remote.json" },
+  { "id": "undo", "name": "Undo", "icon": "↶", "description": "Undo changes, commits and mistakes", "file": "commands/undo.json" },
+  { "id": "inspect", "name": "Inspect", "icon": "⌕", "description": "Look at history and find who changed what", "file": "commands/inspect.json" },
+  { "id": "advanced", "name": "Advanced", "icon": "★", "description": "Stash, cherry-pick, tags, bisect and more", "file": "commands/advanced.json" }
+]

@@ -1,0 +1,18 @@
+# docker compose up --build
+#   web        -> http://localhost:8080
+#   linkcheck  -> crawls the running site over the Compose network and reports broken links
+services:
+  web:
+    build: .
+    image: gitguide:local
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  linkcheck:
+    image: lycheeverse/lychee:latest
+    depends_on:
+      web:
+        condition: service_healthy
+    command: ["--no-progress", "--include", "^http://web:8080", "http://web:8080/", "http://web:8080/data/scenarios.json"]
+    profiles: ["check"]

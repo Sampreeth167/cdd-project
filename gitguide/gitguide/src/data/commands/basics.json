@@ -1,0 +1,117 @@
+[
+  {
+    "id": "status",
+    "command": "git status",
+    "title": "See what has changed",
+    "category": "basics",
+    "syntax": "git status [-s]",
+    "description": "Shows which files are modified, staged or untracked, and which branch you are on. Run it often — it also suggests the next command to use.",
+    "danger": "safe",
+    "tags": ["changes", "what changed", "modified files", "untracked", "current branch", "check"],
+    "flags": [
+      { "flag": "-s", "meaning": "Short, one-line-per-file output" }
+    ],
+    "examples": [
+      { "code": "git status", "explain": "Full status of the working tree" },
+      { "code": "git status -s", "explain": "Compact view: M = modified, A = added, ?? = untracked" }
+    ],
+    "related": ["add", "diff", "restore"]
+  },
+  {
+    "id": "add",
+    "command": "git add",
+    "title": "Stage changes for the next commit",
+    "category": "basics",
+    "syntax": "git add <file|folder|.>",
+    "description": "Moves changes into the staging area. Only staged changes are included in the next commit.",
+    "danger": "safe",
+    "tags": ["stage", "track file", "prepare commit", "add file"],
+    "flags": [
+      { "flag": ".", "meaning": "Stage everything in the current folder" },
+      { "flag": "-p", "meaning": "Choose individual chunks to stage" },
+      { "flag": "-u", "meaning": "Stage modified and deleted files, but not new ones" }
+    ],
+    "examples": [
+      { "code": "git add index.html", "explain": "Stage one file" },
+      { "code": "git add .", "explain": "Stage all changes in this folder" },
+      { "code": "git add -p", "explain": "Review and stage changes piece by piece" }
+    ],
+    "related": ["commit", "status", "restore-staged"]
+  },
+  {
+    "id": "commit",
+    "command": "git commit",
+    "title": "Save a snapshot",
+    "category": "basics",
+    "syntax": "git commit -m \"message\"",
+    "description": "Records the staged changes as a new commit in the history, with a message describing what changed and why.",
+    "danger": "safe",
+    "tags": ["save", "snapshot", "record changes", "message"],
+    "flags": [
+      { "flag": "-m \"msg\"", "meaning": "Give the message inline" },
+      { "flag": "-a", "meaning": "Stage all tracked modified files, then commit" },
+      { "flag": "--amend", "meaning": "Replace the last commit (see Undo)" }
+    ],
+    "examples": [
+      { "code": "git commit -m \"feat: add search bar\"", "explain": "Commit staged changes with a message" },
+      { "code": "git commit -am \"fix: typo in README\"", "explain": "Stage tracked files and commit in one step" }
+    ],
+    "related": ["add", "commit-amend", "log"]
+  },
+  {
+    "id": "diff",
+    "command": "git diff",
+    "title": "Compare changes line by line",
+    "category": "basics",
+    "syntax": "git diff [--staged] [<commit>] [<file>]",
+    "description": "Shows exactly which lines were added or removed. Without options it compares your working files with the staging area.",
+    "danger": "safe",
+    "tags": ["compare", "difference", "what changed", "lines changed", "review"],
+    "flags": [
+      { "flag": "--staged", "meaning": "Compare staged changes with the last commit" },
+      { "flag": "<branch1>..<branch2>", "meaning": "Compare two branches" },
+      { "flag": "--stat", "meaning": "Summary of changed files only" }
+    ],
+    "examples": [
+      { "code": "git diff", "explain": "Unstaged changes" },
+      { "code": "git diff --staged", "explain": "What will go into the next commit" },
+      { "code": "git diff main..feature/login", "explain": "Differences between two branches" }
+    ],
+    "related": ["status", "log", "show"]
+  },
+  {
+    "id": "rm",
+    "command": "git rm",
+    "title": "Delete a file and stage the deletion",
+    "category": "basics",
+    "syntax": "git rm [--cached] <file>",
+    "description": "Removes a file from the folder and from Git. With --cached, the file stays on disk but Git stops tracking it — useful for files that should be in .gitignore.",
+    "danger": "careful",
+    "tags": ["delete file", "remove file", "untrack", "stop tracking", "gitignore"],
+    "flags": [
+      { "flag": "--cached", "meaning": "Stop tracking but keep the file on disk" },
+      { "flag": "-r", "meaning": "Remove a folder recursively" }
+    ],
+    "examples": [
+      { "code": "git rm old.txt", "explain": "Delete and stage the deletion" },
+      { "code": "git rm --cached .env", "explain": "Stop tracking .env but keep it locally" }
+    ],
+    "related": ["mv", "add", "commit"]
+  },
+  {
+    "id": "mv",
+    "command": "git mv",
+    "title": "Rename or move a file",
+    "category": "basics",
+    "syntax": "git mv <old> <new>",
+    "description": "Renames or moves a tracked file and stages the change in one step.",
+    "danger": "safe",
+    "tags": ["rename file", "move file"],
+    "flags": [],
+    "examples": [
+      { "code": "git mv style.css main.css", "explain": "Rename a file" },
+      { "code": "git mv logo.png assets/logo.png", "explain": "Move a file into a folder" }
+    ],
+    "related": ["rm", "status"]
+  }
+]

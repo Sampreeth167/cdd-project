@@ -1,0 +1,150 @@
+[
+  {
+    "id": "branch",
+    "command": "git branch",
+    "title": "List or create branches",
+    "category": "branching",
+    "syntax": "git branch [<name>]",
+    "description": "Without a name, lists local branches and marks the current one with *. With a name, creates a new branch at the current commit (but does not switch to it).",
+    "danger": "safe",
+    "tags": ["list branches", "create branch", "new branch", "which branch"],
+    "flags": [
+      { "flag": "-a", "meaning": "List local and remote-tracking branches" },
+      { "flag": "-v", "meaning": "Show the last commit on each branch" }
+    ],
+    "examples": [
+      { "code": "git branch", "explain": "List local branches" },
+      { "code": "git branch feature/search", "explain": "Create a branch called feature/search" },
+      { "code": "git branch -a", "explain": "Include branches on the remote" }
+    ],
+    "related": ["switch", "branch-delete", "branch-rename"]
+  },
+  {
+    "id": "switch",
+    "command": "git switch",
+    "title": "Move to another branch",
+    "category": "branching",
+    "syntax": "git switch [-c] <branch>",
+    "description": "Changes your working files to another branch. With -c it creates the branch and switches in one step. Modern, clearer replacement for checking out branches with git checkout.",
+    "danger": "safe",
+    "tags": ["change branch", "go to branch", "create and switch", "new branch", "move branch"],
+    "flags": [
+      { "flag": "-c <name>", "meaning": "Create a new branch and switch to it" },
+      { "flag": "-", "meaning": "Go back to the previous branch" }
+    ],
+    "examples": [
+      { "code": "git switch main", "explain": "Go to main" },
+      { "code": "git switch -c feature/login-page", "explain": "Create and move to a new feature branch" },
+      { "code": "git switch -", "explain": "Jump back to the branch you were on" }
+    ],
+    "related": ["branch", "checkout", "stash"]
+  },
+  {
+    "id": "checkout",
+    "command": "git checkout",
+    "title": "Switch branches (older command)",
+    "category": "branching",
+    "syntax": "git checkout [-b] <branch|commit>",
+    "description": "The older all-in-one command for switching branches and restoring files. Still common in tutorials. Checking out a commit hash puts you in 'detached HEAD' state.",
+    "danger": "careful",
+    "tags": ["change branch", "create branch", "detached head", "old command"],
+    "flags": [
+      { "flag": "-b <name>", "meaning": "Create a branch and switch to it" }
+    ],
+    "examples": [
+      { "code": "git checkout -b feature/signup-page", "explain": "Same as git switch -c" },
+      { "code": "git checkout a1b2c3d", "explain": "Look at an old commit (detached HEAD)" }
+    ],
+    "related": ["switch", "restore"]
+  },
+  {
+    "id": "merge",
+    "command": "git merge",
+    "title": "Combine another branch into yours",
+    "category": "branching",
+    "syntax": "git merge <branch>",
+    "description": "Brings the commits from another branch into the current branch. If both changed the same lines, Git stops and asks you to resolve a merge conflict.",
+    "danger": "safe",
+    "tags": ["combine branches", "join", "integrate", "bring changes", "merge conflict"],
+    "flags": [
+      { "flag": "--no-ff", "meaning": "Always create a merge commit" },
+      { "flag": "--abort", "meaning": "Cancel a merge that has conflicts" },
+      { "flag": "--squash", "meaning": "Combine all changes into one staged change" }
+    ],
+    "examples": [
+      { "code": "git switch main\ngit merge feature/search", "explain": "Merge the feature branch into main" },
+      { "code": "git merge --abort", "explain": "Give up a conflicted merge and go back" }
+    ],
+    "related": ["rebase", "merge-abort", "pull"]
+  },
+  {
+    "id": "merge-abort",
+    "command": "git merge --abort",
+    "title": "Cancel a conflicted merge",
+    "category": "branching",
+    "syntax": "git merge --abort",
+    "description": "Stops a merge that hit conflicts and returns your branch to exactly how it was before the merge started.",
+    "danger": "safe",
+    "tags": ["cancel merge", "stop merge", "merge conflict", "undo merge in progress"],
+    "flags": [],
+    "examples": [
+      { "code": "git merge --abort", "explain": "Back out of the merge" }
+    ],
+    "related": ["merge", "status"]
+  },
+  {
+    "id": "rebase",
+    "command": "git rebase",
+    "title": "Replay your commits on top of another branch",
+    "category": "branching",
+    "syntax": "git rebase <base-branch>",
+    "description": "Moves your branch's commits so they start from the latest commit of another branch, giving a straight-line history. It rewrites commit hashes, so avoid rebasing branches others are already using.",
+    "danger": "careful",
+    "tags": ["linear history", "update branch", "rewrite history", "replay commits", "clean history"],
+    "flags": [
+      { "flag": "--continue", "meaning": "Continue after resolving a conflict" },
+      { "flag": "--abort", "meaning": "Cancel and return to the original state" },
+      { "flag": "-i", "meaning": "Interactive: edit, squash or reorder commits" }
+    ],
+    "examples": [
+      { "code": "git switch feature/search\ngit rebase main", "explain": "Put your feature commits on top of the latest main" },
+      { "code": "git add .\ngit rebase --continue", "explain": "After fixing a conflict, carry on" }
+    ],
+    "related": ["merge", "rebase-interactive", "pull-rebase"]
+  },
+  {
+    "id": "branch-delete",
+    "command": "git branch -d",
+    "title": "Delete a branch",
+    "category": "branching",
+    "syntax": "git branch -d <branch>",
+    "description": "Deletes a local branch. -d refuses if the branch has unmerged work; -D forces deletion and can lose commits (recoverable for a while with git reflog).",
+    "danger": "careful",
+    "tags": ["delete branch", "remove branch", "clean up branches"],
+    "flags": [
+      { "flag": "-d", "meaning": "Safe delete — only if merged" },
+      { "flag": "-D", "meaning": "Force delete even if not merged" }
+    ],
+    "examples": [
+      { "code": "git branch -d feature/search", "explain": "Delete a merged branch" },
+      { "code": "git push origin --delete feature/search", "explain": "Also delete it on GitHub" }
+    ],
+    "related": ["branch", "push-delete", "reflog"]
+  },
+  {
+    "id": "branch-rename",
+    "command": "git branch -m",
+    "title": "Rename a branch",
+    "category": "branching",
+    "syntax": "git branch -m [<old>] <new>",
+    "description": "Renames a branch. Without the old name, renames the current branch.",
+    "danger": "safe",
+    "tags": ["rename branch", "change branch name", "master to main"],
+    "flags": [],
+    "examples": [
+      { "code": "git branch -m feature/serch feature/search", "explain": "Fix a typo in a branch name" },
+      { "code": "git branch -m main", "explain": "Rename the current branch to main" }
+    ],
+    "related": ["branch", "push-u"]
+  }
+]

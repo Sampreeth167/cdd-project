@@ -1,0 +1,116 @@
+{
+  "root": "start",
+  "nodes": [
+    { "id": "start", "type": "question", "question": "What do you want to do?", "options": [
+      { "label": "Start a project", "hint": "New repo or copy one from GitHub", "next": "q-start" },
+      { "label": "Save my work", "hint": "Stage and commit changes", "next": "q-save" },
+      { "label": "Work with branches", "hint": "Create, switch, combine", "next": "q-branch" },
+      { "label": "Sync with GitHub", "hint": "Push, pull, fetch", "next": "q-sync" },
+      { "label": "Undo something", "hint": "Edits, staging, commits", "next": "q-undo" },
+      { "label": "Look at history", "hint": "Who changed what, when", "next": "q-history" }
+    ]},
+
+    { "id": "q-start", "type": "question", "question": "Where is the project now?", "options": [
+      { "label": "Only on my computer", "next": "a-init" },
+      { "label": "Already on GitHub", "next": "a-clone" },
+      { "label": "On my computer, and I want to put it on GitHub", "next": "a-connect" }
+    ]},
+    { "id": "a-init", "type": "answer", "title": "Initialise a new repository", "explain": "Turn the folder into a repo, then make your first commit.", "steps": ["git init -b main", "git add .", "git commit -m \"Initial commit\""], "commands": ["init", "add", "commit"] },
+    { "id": "a-clone", "type": "answer", "title": "Clone the repository", "explain": "Copy the GitHub repo with its full history. The remote origin is set up for you.", "steps": ["git clone https://github.com/user/repo.git", "cd repo"], "commands": ["clone"] },
+    { "id": "a-connect", "type": "answer", "title": "Connect your repo to GitHub", "explain": "Create an empty repository on GitHub first (no README), then link and push.", "steps": ["git remote add origin https://github.com/user/repo.git", "git push -u origin main"], "commands": ["remote", "push-u"] },
+
+    { "id": "q-save", "type": "question", "question": "What do you need?", "options": [
+      { "label": "See what I changed", "next": "a-status" },
+      { "label": "Commit all my changes", "next": "a-commit-all" },
+      { "label": "Commit only some files or lines", "next": "a-commit-some" },
+      { "label": "Put my changes aside for a while", "next": "a-stash" }
+    ]},
+    { "id": "a-status", "type": "answer", "title": "Check status and differences", "explain": "status lists changed files; diff shows the exact lines.", "steps": ["git status", "git diff"], "commands": ["status", "diff"] },
+    { "id": "a-commit-all", "type": "answer", "title": "Stage everything and commit", "explain": "Stage all changes, then record them with a clear message.", "steps": ["git add .", "git commit -m \"feat: describe your change\""], "commands": ["add", "commit"] },
+    { "id": "a-commit-some", "type": "answer", "title": "Stage selected changes", "explain": "Add specific files, or pick individual chunks with -p, then commit.", "steps": ["git add path/to/file.js", "git add -p", "git commit -m \"fix: describe your change\""], "commands": ["add", "commit"] },
+    { "id": "a-stash", "type": "answer", "title": "Stash your work", "explain": "Save changes temporarily and get them back later.", "steps": ["git stash push -u -m \"work in progress\"", "git stash pop"], "commands": ["stash", "stash-pop"] },
+
+    { "id": "q-branch", "type": "question", "question": "What do you want to do with branches?", "options": [
+      { "label": "Create a new branch and move to it", "next": "a-new-branch" },
+      { "label": "Switch to an existing branch", "next": "a-switch" },
+      { "label": "Combine a branch into another", "next": "q-combine" },
+      { "label": "Update my branch with the latest main", "next": "q-update-branch" },
+      { "label": "Delete or rename a branch", "next": "q-branch-tidy" }
+    ]},
+    { "id": "a-new-branch", "type": "answer", "title": "Create and switch", "explain": "One command creates the branch from your current commit and moves you onto it.", "steps": ["git switch -c feature/my-feature"], "commands": ["switch", "branch"] },
+    { "id": "a-switch", "type": "answer", "title": "Switch branch", "explain": "Commit or stash your changes first if Git refuses to switch.", "steps": ["git switch main"], "commands": ["switch", "stash"] },
+    { "id": "q-combine", "type": "question", "question": "Is the branch already shared with others?", "options": [
+      { "label": "Yes, or I'm merging into main", "next": "a-merge" },
+      { "label": "No, it's only my local branch and I want a straight history", "next": "a-rebase" }
+    ]},
+    { "id": "a-merge", "type": "answer", "title": "Merge", "explain": "Switch to the branch that should receive the changes, then merge. On GitHub, prefer a pull request.", "steps": ["git switch main", "git merge feature/my-feature"], "commands": ["merge", "merge-abort"] },
+    { "id": "a-rebase", "type": "answer", "title": "Rebase", "explain": "Replays your commits on top of the target branch. Do not rebase branches other people use.", "steps": ["git switch feature/my-feature", "git rebase main"], "commands": ["rebase", "rebase-interactive"] },
+    { "id": "q-update-branch", "type": "question", "question": "Have you already pushed your feature branch?", "options": [
+      { "label": "Yes", "next": "a-update-merge" },
+      { "label": "No", "next": "a-update-rebase" }
+    ]},
+    { "id": "a-update-merge", "type": "answer", "title": "Merge latest main into your branch", "explain": "Safe for shared branches. Resolve any conflicts, then push.", "steps": ["git switch feature/my-feature", "git pull origin main", "git push"], "commands": ["pull", "merge", "push"] },
+    { "id": "a-update-rebase", "type": "answer", "title": "Rebase onto latest main", "explain": "Gives a clean, linear history before you open a pull request.", "steps": ["git fetch origin", "git rebase origin/main"], "commands": ["fetch", "rebase"] },
+    { "id": "q-branch-tidy", "type": "question", "question": "Which one?", "options": [
+      { "label": "Delete a branch", "next": "a-branch-delete" },
+      { "label": "Rename a branch", "next": "a-branch-rename" }
+    ]},
+    { "id": "a-branch-delete", "type": "answer", "title": "Delete local and remote branch", "explain": "-d only deletes merged branches. Use -D to force (careful).", "steps": ["git branch -d feature/my-feature", "git push origin --delete feature/my-feature"], "commands": ["branch-delete", "push-delete"] },
+    { "id": "a-branch-rename", "type": "answer", "title": "Rename a branch", "explain": "Rename locally; if it was pushed, push the new name and delete the old one.", "steps": ["git branch -m old-name new-name", "git push -u origin new-name", "git push origin --delete old-name"], "commands": ["branch-rename", "push-u", "push-delete"] },
+
+    { "id": "q-sync", "type": "question", "question": "Which direction?", "options": [
+      { "label": "Upload my commits to GitHub", "next": "q-push" },
+      { "label": "Get the latest changes from GitHub", "next": "q-get" }
+    ]},
+    { "id": "q-push", "type": "question", "question": "Has this branch been pushed before?", "options": [
+      { "label": "No, it's a new branch", "next": "a-push-u" },
+      { "label": "Yes", "next": "a-push" },
+      { "label": "Git says my push was rejected", "next": "a-push-rejected" }
+    ]},
+    { "id": "a-push-u", "type": "answer", "title": "Publish the branch", "explain": "-u links your branch to the remote so later you can just run git push.", "steps": ["git push -u origin feature/my-feature"], "commands": ["push-u"] },
+    { "id": "a-push", "type": "answer", "title": "Push", "explain": "Sends new commits to the tracked remote branch.", "steps": ["git push"], "commands": ["push"] },
+    { "id": "a-push-rejected", "type": "answer", "title": "Pull first, then push", "explain": "The remote has commits you don't have. Bring them in, resolve any conflicts, then push again. Do not force-push a shared branch.", "steps": ["git pull --rebase origin main", "git push"], "commands": ["pull-rebase", "pull", "push"] },
+    { "id": "q-get", "type": "question", "question": "Do you want the changes merged into your files now?", "options": [
+      { "label": "Yes, update my branch", "next": "a-pull" },
+      { "label": "No, just check what's new", "next": "a-fetch" }
+    ]},
+    { "id": "a-pull", "type": "answer", "title": "Pull", "explain": "Fetches and merges the upstream branch.", "steps": ["git pull"], "commands": ["pull"] },
+    { "id": "a-fetch", "type": "answer", "title": "Fetch and compare", "explain": "Downloads updates without touching your files, so you can review first.", "steps": ["git fetch origin", "git status", "git log --oneline HEAD..origin/main"], "commands": ["fetch", "log"] },
+
+    { "id": "q-undo", "type": "question", "question": "What do you want to undo?", "options": [
+      { "label": "Edits I haven't staged", "next": "a-restore" },
+      { "label": "A file I staged with git add", "next": "a-unstage" },
+      { "label": "My last commit", "next": "q-undo-commit" },
+      { "label": "An older commit", "next": "a-revert-old" },
+      { "label": "I lost commits or deleted a branch", "next": "a-reflog" }
+    ]},
+    { "id": "a-restore", "type": "answer", "title": "Discard working changes", "explain": "This permanently throws away the edits. Stash instead if you might want them.", "steps": ["git restore path/to/file"], "commands": ["restore", "stash"] },
+    { "id": "a-unstage", "type": "answer", "title": "Unstage the file", "explain": "Your edits stay in the file; it just won't be in the next commit.", "steps": ["git restore --staged path/to/file"], "commands": ["restore-staged"] },
+    { "id": "q-undo-commit", "type": "question", "question": "Have you already pushed it?", "options": [
+      { "label": "Yes, it's on GitHub", "next": "a-revert" },
+      { "label": "No, it's only local", "next": "q-undo-local" }
+    ]},
+    { "id": "a-revert", "type": "answer", "title": "Revert the commit", "explain": "Creates a new commit that reverses the last one. Safe for shared branches — avoid reset + force-push.", "steps": ["git revert HEAD", "git push"], "commands": ["revert", "push"] },
+    { "id": "q-undo-local", "type": "question", "question": "What should happen to the changes in that commit?", "options": [
+      { "label": "Just fix the message or add a forgotten file", "next": "a-amend" },
+      { "label": "Keep them, I want to re-commit differently", "next": "a-reset-soft" },
+      { "label": "Throw them away completely", "next": "a-reset-hard" }
+    ]},
+    { "id": "a-amend", "type": "answer", "title": "Amend the last commit", "explain": "Replaces the last commit. Only before pushing.", "steps": ["git add forgotten-file.js", "git commit --amend -m \"better message\""], "commands": ["commit-amend"] },
+    { "id": "a-reset-soft", "type": "answer", "title": "Soft reset", "explain": "Removes the commit; its changes stay staged.", "steps": ["git reset --soft HEAD~1"], "commands": ["reset-soft", "reset-mixed"] },
+    { "id": "a-reset-hard", "type": "answer", "title": "Hard reset (destructive)", "explain": "Deletes the commit and its changes. Double-check before running — uncommitted work is lost too.", "steps": ["git reset --hard HEAD~1"], "commands": ["reset-hard", "reflog"] },
+    { "id": "a-revert-old", "type": "answer", "title": "Revert a specific commit", "explain": "Find the commit hash, then revert it. History stays intact.", "steps": ["git log --oneline", "git revert <commit-hash>"], "commands": ["log", "revert"] },
+    { "id": "a-reflog", "type": "answer", "title": "Recover with reflog", "explain": "Find where your work was, then restore it as a branch.", "steps": ["git reflog", "git switch -c recovered HEAD@{1}"], "commands": ["reflog", "branch"] },
+
+    { "id": "q-history", "type": "question", "question": "What are you looking for?", "options": [
+      { "label": "List of recent commits", "next": "a-log" },
+      { "label": "Picture of branches and merges", "next": "a-graph" },
+      { "label": "Who changed a specific line", "next": "a-blame" },
+      { "label": "Which commit introduced a bug", "next": "a-bisect" }
+    ]},
+    { "id": "a-log", "type": "answer", "title": "Commit log", "explain": "Compact history of the current branch.", "steps": ["git log --oneline -n 20"], "commands": ["log", "show"] },
+    { "id": "a-graph", "type": "answer", "title": "Graph view", "explain": "Shows how branches diverge and merge.", "steps": ["git log --oneline --graph --all"], "commands": ["log-graph"] },
+    { "id": "a-blame", "type": "answer", "title": "Blame", "explain": "Shows the last commit and author for every line.", "steps": ["git blame path/to/file"], "commands": ["blame"] },
+    { "id": "a-bisect", "type": "answer", "title": "Bisect", "explain": "Binary search through history to find the bad commit.", "steps": ["git bisect start", "git bisect bad", "git bisect good <old-good-commit>", "git bisect reset"], "commands": ["bisect"] }
+  ]
+}

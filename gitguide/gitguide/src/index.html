@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitGuide</title>
+  <meta name="description" content="Find the right Git command in seconds: searchable cheat-sheet, guided helper and step-by-step fixes for common mistakes.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="logo" href="#/" aria-label="GitGuide home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>GitGuide</span>
+      </a>
+
+      <form id="search-form" class="search" role="search">
+        <label class="sr-only" for="search">Search Git commands</label>
+        <span class="search__icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="What do you want to do? e.g. undo last commit" autocomplete="off" spellcheck="false">
+        <kbd class="search__kbd" aria-hidden="true">/</kbd>
+      </form>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="home">Commands</a>
+        <a href="#/helper" data-nav="helper">Helper</a>
+        <a href="#/scenarios" data-nav="scenarios">Fix a mistake</a>
+        <a href="#/bookmarks" data-nav="bookmarks">Bookmarks</a>
+      </nav>
+
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">☾</button>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">
+    <p class="muted">Loading…</p>
+  </main>
+
+  <nav class="tabbar" aria-label="Main (mobile)">
+    <a href="#/" data-nav="home"><span aria-hidden="true">⌘</span>Commands</a>
+    <a href="#/helper" data-nav="helper"><span aria-hidden="true">?</span>Helper</a>
+    <a href="#/scenarios" data-nav="scenarios"><span aria-hidden="true">!</span>Fixes</a>
+    <a href="#/bookmarks" data-nav="bookmarks"><span aria-hidden="true">★</span>Saved</a>
+  </nav>
+
+  <footer class="footer">
+    <p>GitGuide · Built with Git, GitHub Actions, Docker &amp; Figma · CDD Mini Project</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

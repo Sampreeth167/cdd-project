@@ -1,0 +1,120 @@
+[
+  {
+    "id": "stash",
+    "command": "git stash",
+    "title": "Put unfinished work aside",
+    "category": "advanced",
+    "syntax": "git stash [push -m \"msg\"]",
+    "description": "Saves your uncommitted changes in a temporary stack and cleans your working folder, so you can switch branches or pull. Bring them back with git stash pop.",
+    "danger": "safe",
+    "tags": ["save for later", "temporary", "switch branch with changes", "shelve", "park changes"],
+    "flags": [
+      { "flag": "-u", "meaning": "Include untracked files" },
+      { "flag": "list", "meaning": "Show saved stashes" }
+    ],
+    "examples": [
+      { "code": "git stash", "explain": "Stash current changes" },
+      { "code": "git stash push -u -m \"half-done navbar\"", "explain": "Stash with a name, including new files" },
+      { "code": "git stash list", "explain": "See what is stashed" }
+    ],
+    "related": ["stash-pop", "switch"]
+  },
+  {
+    "id": "stash-pop",
+    "command": "git stash pop",
+    "title": "Bring stashed work back",
+    "category": "advanced",
+    "syntax": "git stash pop [stash@{n}]",
+    "description": "Re-applies the most recent stash to your files and removes it from the stash list. Use git stash apply to keep a copy in the list.",
+    "danger": "safe",
+    "tags": ["restore stash", "unstash", "get changes back"],
+    "flags": [],
+    "examples": [
+      { "code": "git stash pop", "explain": "Apply and drop the latest stash" },
+      { "code": "git stash apply stash@{1}", "explain": "Apply an older stash and keep it" }
+    ],
+    "related": ["stash"]
+  },
+  {
+    "id": "cherry-pick",
+    "command": "git cherry-pick",
+    "title": "Copy one commit to this branch",
+    "category": "advanced",
+    "syntax": "git cherry-pick <commit>",
+    "description": "Takes the changes from a specific commit on another branch and applies them as a new commit on your current branch.",
+    "danger": "careful",
+    "tags": ["copy commit", "move commit to another branch", "pick commit", "wrong branch"],
+    "flags": [
+      { "flag": "--abort", "meaning": "Cancel after a conflict" }
+    ],
+    "examples": [
+      { "code": "git cherry-pick a1b2c3d", "explain": "Copy that commit here" }
+    ],
+    "related": ["log", "reset-mixed", "rebase"]
+  },
+  {
+    "id": "tag",
+    "command": "git tag",
+    "title": "Mark a release version",
+    "category": "advanced",
+    "syntax": "git tag -a <version> -m \"msg\"",
+    "description": "Puts a permanent label such as v1.0.0 on a commit. Tags are commonly used to trigger release pipelines in GitHub Actions.",
+    "danger": "safe",
+    "tags": ["release", "version", "v1.0.0", "label commit"],
+    "flags": [
+      { "flag": "-a", "meaning": "Annotated tag with message and author" },
+      { "flag": "-l", "meaning": "List tags" }
+    ],
+    "examples": [
+      { "code": "git tag -a v1.0.0 -m \"First release\"", "explain": "Create a release tag" },
+      { "code": "git push origin v1.0.0", "explain": "Publish the tag" }
+    ],
+    "related": ["push", "log"]
+  },
+  {
+    "id": "rebase-interactive",
+    "command": "git rebase -i",
+    "title": "Clean up commits before sharing",
+    "category": "advanced",
+    "syntax": "git rebase -i HEAD~<n>",
+    "description": "Opens an editor listing the last n commits so you can squash, reword, reorder or drop them. Rewrites history — only for commits not yet pushed.",
+    "danger": "careful",
+    "tags": ["squash commits", "combine commits", "reorder", "edit old message", "tidy history"],
+    "flags": [],
+    "examples": [
+      { "code": "git rebase -i HEAD~3", "explain": "Edit the last 3 commits (change pick to squash or reword)" }
+    ],
+    "related": ["rebase", "commit-amend"]
+  },
+  {
+    "id": "push-force",
+    "command": "git push --force-with-lease",
+    "title": "Overwrite the remote branch (carefully)",
+    "category": "advanced",
+    "syntax": "git push --force-with-lease",
+    "description": "Replaces the remote branch with your local version after you rewrote history (rebase, amend). Never use on shared branches like main. --force-with-lease refuses if someone else pushed in the meantime; plain --force does not check.",
+    "danger": "destructive",
+    "tags": ["force push", "overwrite remote", "after rebase", "push rejected after amend"],
+    "flags": [],
+    "examples": [
+      { "code": "git push --force-with-lease origin feature/search", "explain": "Update your own feature branch after a rebase" }
+    ],
+    "related": ["push", "rebase", "commit-amend"]
+  },
+  {
+    "id": "bisect",
+    "command": "git bisect",
+    "title": "Find the commit that introduced a bug",
+    "category": "advanced",
+    "syntax": "git bisect start | good | bad | reset",
+    "description": "Binary-searches your history: you mark a good and a bad commit, Git checks out the middle, you test and mark it, until the guilty commit is found.",
+    "danger": "safe",
+    "tags": ["find bug", "which commit broke", "debug history", "binary search"],
+    "flags": [],
+    "examples": [
+      { "code": "git bisect start\ngit bisect bad\ngit bisect good v1.0.0", "explain": "Start searching between v1.0.0 and now" },
+      { "code": "git bisect reset", "explain": "Finish and return to your branch" }
+    ],
+    "related": ["log", "show"]
+  }
+]

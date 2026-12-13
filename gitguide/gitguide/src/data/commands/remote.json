@@ -1,0 +1,126 @@
+[
+  {
+    "id": "remote",
+    "command": "git remote",
+    "title": "Manage links to GitHub",
+    "category": "remote",
+    "syntax": "git remote [-v] | add <name> <url>",
+    "description": "Lists or edits the remote repositories your local repo is connected to. origin is the default name for the place you cloned from.",
+    "danger": "safe",
+    "tags": ["connect github", "origin", "upstream", "remote url", "link repository"],
+    "flags": [
+      { "flag": "-v", "meaning": "Show remote names with URLs" },
+      { "flag": "add <name> <url>", "meaning": "Connect a new remote" },
+      { "flag": "set-url <name> <url>", "meaning": "Change a remote's URL" }
+    ],
+    "examples": [
+      { "code": "git remote -v", "explain": "See where push and fetch go" },
+      { "code": "git remote add origin https://github.com/user/repo.git", "explain": "Connect a local repo to GitHub" },
+      { "code": "git remote add upstream https://github.com/original/repo.git", "explain": "Track the original repo of a fork" }
+    ],
+    "related": ["push-u", "fetch", "clone"]
+  },
+  {
+    "id": "fetch",
+    "command": "git fetch",
+    "title": "Download changes without merging",
+    "category": "remote",
+    "syntax": "git fetch [remote]",
+    "description": "Downloads new commits and branches from the remote into origin/* branches. Your own branches and files are not changed, so it is always safe.",
+    "danger": "safe",
+    "tags": ["download changes", "check for updates", "fetch vs pull", "sync"],
+    "flags": [
+      { "flag": "--all", "meaning": "Fetch from every remote" },
+      { "flag": "--prune", "meaning": "Remove references to branches deleted on the remote" }
+    ],
+    "examples": [
+      { "code": "git fetch origin", "explain": "Download updates from origin" },
+      { "code": "git fetch\ngit status", "explain": "See if you are behind the remote" }
+    ],
+    "related": ["pull", "merge", "remote"]
+  },
+  {
+    "id": "pull",
+    "command": "git pull",
+    "title": "Download and merge changes",
+    "category": "remote",
+    "syntax": "git pull [remote] [branch]",
+    "description": "Runs git fetch and then merges the remote branch into your current branch. Can cause merge conflicts if both sides changed the same lines.",
+    "danger": "safe",
+    "tags": ["update", "get latest", "sync", "download and merge", "update branch with main"],
+    "flags": [
+      { "flag": "--rebase", "meaning": "Rebase instead of merge" },
+      { "flag": "--ff-only", "meaning": "Only update if no merge commit is needed" }
+    ],
+    "examples": [
+      { "code": "git pull", "explain": "Update the current branch from its upstream" },
+      { "code": "git pull origin main", "explain": "Bring latest main into your current branch" }
+    ],
+    "related": ["fetch", "merge", "pull-rebase"]
+  },
+  {
+    "id": "pull-rebase",
+    "command": "git pull --rebase",
+    "title": "Update without a merge commit",
+    "category": "remote",
+    "syntax": "git pull --rebase [remote] [branch]",
+    "description": "Fetches remote changes and replays your local commits on top of them, avoiding extra merge commits. Good for your own unpublished commits.",
+    "danger": "careful",
+    "tags": ["update", "linear history", "avoid merge commit", "push rejected"],
+    "flags": [],
+    "examples": [
+      { "code": "git pull --rebase origin main", "explain": "Put your local commits after the latest remote main" }
+    ],
+    "related": ["pull", "rebase", "push"]
+  },
+  {
+    "id": "push",
+    "command": "git push",
+    "title": "Upload your commits",
+    "category": "remote",
+    "syntax": "git push [remote] [branch]",
+    "description": "Sends your local commits to the remote branch. Rejected if the remote has commits you do not have — pull first, then push.",
+    "danger": "safe",
+    "tags": ["upload", "send to github", "publish", "share changes"],
+    "flags": [
+      { "flag": "-u", "meaning": "Set upstream so later you can just type git push" },
+      { "flag": "--tags", "meaning": "Push tags too" },
+      { "flag": "--force-with-lease", "meaning": "Overwrite remote safely (see Advanced)" }
+    ],
+    "examples": [
+      { "code": "git push", "explain": "Push the current branch to its upstream" },
+      { "code": "git push origin main", "explain": "Push main to origin" }
+    ],
+    "related": ["push-u", "pull", "push-force"]
+  },
+  {
+    "id": "push-u",
+    "command": "git push -u",
+    "title": "Publish a new branch",
+    "category": "remote",
+    "syntax": "git push -u origin <branch>",
+    "description": "Pushes a branch for the first time and remembers the link (upstream), so future git push and git pull need no arguments.",
+    "danger": "safe",
+    "tags": ["publish branch", "first push", "set upstream", "new branch to github", "no upstream branch"],
+    "flags": [],
+    "examples": [
+      { "code": "git push -u origin feature/login-page", "explain": "Publish your feature branch and track it" }
+    ],
+    "related": ["push", "branch", "switch"]
+  },
+  {
+    "id": "push-delete",
+    "command": "git push --delete",
+    "title": "Delete a branch on GitHub",
+    "category": "remote",
+    "syntax": "git push origin --delete <branch>",
+    "description": "Removes a branch from the remote repository. Your local copy is not affected.",
+    "danger": "careful",
+    "tags": ["delete remote branch", "remove branch github", "clean up"],
+    "flags": [],
+    "examples": [
+      { "code": "git push origin --delete feature/search", "explain": "Delete feature/search on origin" }
+    ],
+    "related": ["branch-delete", "fetch"]
+  }
+]

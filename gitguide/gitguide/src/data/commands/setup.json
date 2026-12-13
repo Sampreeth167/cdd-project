@@ -1,0 +1,78 @@
+[
+  {
+    "id": "config",
+    "command": "git config",
+    "title": "Set your name, email and settings",
+    "category": "setup",
+    "syntax": "git config [--global] <key> <value>",
+    "description": "Stores settings such as your name and email, which Git attaches to every commit. Use --global once per computer; leave it out to set a value for one repository only.",
+    "danger": "safe",
+    "tags": ["setup", "name", "email", "identity", "settings", "configure", "default branch"],
+    "flags": [
+      { "flag": "--global", "meaning": "Apply to every repository for your user account" },
+      { "flag": "--list", "meaning": "Show all current settings" },
+      { "flag": "--unset <key>", "meaning": "Remove a setting" }
+    ],
+    "examples": [
+      { "code": "git config --global user.name \"Ananya Rao\"", "explain": "Set the name shown on your commits" },
+      { "code": "git config --global user.email \"ananya@example.com\"", "explain": "Set the email shown on your commits" },
+      { "code": "git config --global init.defaultBranch main", "explain": "Make new repositories start on a branch called main" }
+    ],
+    "related": ["init", "help"]
+  },
+  {
+    "id": "init",
+    "command": "git init",
+    "title": "Start a new repository",
+    "category": "setup",
+    "syntax": "git init [folder]",
+    "description": "Turns the current folder into a Git repository by creating a hidden .git folder. Nothing is tracked until you add and commit files.",
+    "danger": "safe",
+    "tags": ["start", "new repo", "create repository", "initialise", "initialize"],
+    "flags": [
+      { "flag": "-b <name>", "meaning": "Name of the first branch (e.g. main)" }
+    ],
+    "examples": [
+      { "code": "git init", "explain": "Start tracking the current folder" },
+      { "code": "git init -b main my-project", "explain": "Create my-project/ as a repo whose first branch is main" }
+    ],
+    "related": ["clone", "add", "commit"]
+  },
+  {
+    "id": "clone",
+    "command": "git clone",
+    "title": "Download a repository",
+    "category": "setup",
+    "syntax": "git clone <url> [folder]",
+    "description": "Copies a remote repository (for example from GitHub) to your computer, including its full history, and sets up a remote called origin.",
+    "danger": "safe",
+    "tags": ["download", "copy repo", "get project", "github", "start"],
+    "flags": [
+      { "flag": "--depth 1", "meaning": "Download only the latest snapshot (faster, no history)" },
+      { "flag": "-b <branch>", "meaning": "Check out a specific branch after cloning" }
+    ],
+    "examples": [
+      { "code": "git clone https://github.com/user/repo.git", "explain": "Clone into a folder named repo" },
+      { "code": "git clone https://github.com/user/repo.git lab-4", "explain": "Clone into a folder named lab-4" }
+    ],
+    "related": ["remote", "pull", "init"]
+  },
+  {
+    "id": "help",
+    "command": "git help",
+    "title": "Read the manual for a command",
+    "category": "setup",
+    "syntax": "git help <command>",
+    "description": "Opens the official documentation for any Git command. git <command> -h shows a short summary in the terminal instead.",
+    "danger": "safe",
+    "tags": ["manual", "docs", "documentation", "how to use"],
+    "flags": [
+      { "flag": "-h", "meaning": "Short usage summary (used as git <command> -h)" }
+    ],
+    "examples": [
+      { "code": "git help commit", "explain": "Full manual for git commit" },
+      { "code": "git push -h", "explain": "Quick summary of push options" }
+    ],
+    "related": ["config"]
+  }
+]
